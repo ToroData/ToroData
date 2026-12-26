@@ -4,8 +4,14 @@
   <link href="https://raigada-garcia.dev/feed.xml" rel="self"/>
   <link href="https://raigada-garcia.dev/"/>
   <id>https://raigada-garcia.dev/</id>
-  <updated>2026-11-17T00:00:00Z</updated>
+  <updated>2026-12-22T00:00:00Z</updated>
   <author><name>Ricard S. Raigada-García</name></author>
+  <entry>
+    <title>New preprint: A Minimal Closed-Loop SQD Workflow for Electronic Structure on HPC-QC System.</title>
+    <id>tag:raigada-garcia.dev,2026-12-22:new-preprint-a-minimal-closed-loop-sqd-workflow-for-electron</id>
+    <link href="https://raigada-garcia.dev/papers/2612.37018.html"/>
+    <updated>2026-12-22T00:00:00Z</updated>
+  </entry>
   <entry>
     <title>Wave-Based Dispatch for Circuit Cutting in Hybrid HPC–Quantum Systems is now published in Future Generation Computer Systems 189 (2027), with a video explainer.</title>
     <id>tag:raigada-garcia.dev,2026-11-17:wave-based-dispatch-for-circuit-cutting-in-hybrid-hpc-quantu</id>

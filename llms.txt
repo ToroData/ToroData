@@ -28,6 +28,11 @@ R. S. Raigada García, R. S. Raigada-García, Ricard García-Raigada.
 
 ## Publications
 
+- [A Minimal Closed-Loop SQD Workflow for Electronic Structure on HPC-QC System](https://raigada-garcia.dev/papers/2612.37018.html):
+  arXiv:2612.37018 (2026). With Sergio Iserte, Íñigo Arejula Aisa, Annika Nel,
+  Antonio J. Peña. Closed-loop sample-based quantum diagonalization for the
+  chromium dimer on CESGA’s Qmio supercomputer and IBM’s Marrakesh quantum
+  processor. Remote queuing accounted for most of the variation in runtime.
 - [Enabling Dynamic Resource Scaling in Quantum Circuit Simulations](https://raigada-garcia.dev/papers/2610.39824.html):
   arXiv:2610.39824 (2026). With Íñigo Aréjula-Aísa, Sergio Iserte, Petter Sandås,
   Oliver Brown, James Richings, Antonio J. Peña. QuEST extended with dynamic

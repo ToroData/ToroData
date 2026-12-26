@@ -1,6 +1,24 @@
 {
   "papers": [
     {
+      "id": "2612.37018",
+      "version": "v1",
+      "title": "A Minimal Closed-Loop SQD Workflow for Electronic Structure on HPC-QC System",
+      "abstract": "Sample-based Quantum Diagonalization (SQD) uses a quantum processor (QPU) to sample electronic configurations and a high-performance computing (HPC) system to diagonalize the molecular Hamiltonian in the sampled subspace. Closed-loop SQD feeds each classical solution back into the next quantum circuit, but the demonstration reported so far relies on population-based parameter searches, orbital optimization, and a leadership-class supercomputer. We present a minimal closed-loop SQD workflow for multireference electronic structure. Its feedback is a closed-form extraction of double- excitation amplitudes from the configuration-interaction coefficients of the previous iteration, blended through a single hyperparameter, and every sampled bitstring accumulates into a growing pool, so the variational energy never increases across iterations. We also evaluate a bounded exploratory perturbation of the amplitudes, which must be built in the symmetric pair-index layout of the ansatz to reach the circuit intact. We run the workflow end to end on the chromium dimer (Cr2, CAS(12e,12o), 24 qubits), coupling MPI+OpenMP distributed Davidson diagonalization on the CESGA Qmio supercomputer with the IBM Heron r2 QPU ibm_marrakesh through the cloud. Over three repetitions, energies lie 2.85 +- 0.60 mHa from the exact CASCI reference, 1.6x closer than CCSD(T); six perturbed runs reach 2.16 +- 0.46 mHa, within run-to-run dispersion. Diagonalization takes 71-91% of wall time as the pool grows, the allocation idles 5.6-24.8% of wall time waiting on the QPU, and remote queuing drives most run-to-run variability. With an exact reference and no optimizer noise, the workflow also serves as a correctness-checkable testbed for HPC-QC runtime and scheduling research.",
+      "authors": [
+        "Ricard S. Raigada-García",
+        "Sergio Iserte",
+        "Íñigo Arejula Aisa",
+        "Annika Nel",
+        "Antonio J. Peña"
+      ],
+      "published": "2026-12-22",
+      "updated": "2026-12-22",
+      "category": "cs.DC",
+      "journal_ref": "",
+      "doi": ""
+    },
+    {
       "id": "2610.39824",
       "version": "v1",
       "title": "Enabling Dynamic Resource Scaling in Quantum Circuit Simulations",

@@ -26,6 +26,9 @@
     },
     "2610.39824": {
       "summary": "We extend QuEST with Dynamic Management of Resources so a single HPC job can resize between quantum circuits of different sizes. A qubit-based policy selects node counts, and checkpointing resumes at the next circuit. Experiments on MareNostrum 5 show negligible reconfiguration overhead."
+    },
+    "2612.37018": {
+      "summary": "We use each classical solution to update the next quantum circuit in a closed-loop sample-based quantum diagonalization (SQD) workflow. For the chromium dimer, we coupled CESGA’s Qmio supercomputer with IBM’s Marrakesh quantum processor. Diagonalization accounted for 71–91% of the runtime, while remote queuing explained most of the variation between runs."
     }
   },
   "manual": [

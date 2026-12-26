@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Minimal Closed-Loop SQD Workflow for Electronic Structure on HPC-QC System · Ricard S. Raigada-García</title>
+  <meta name="description" content="We use each classical solution to update the next quantum circuit in a closed-loop sample-based quantum diagonalization (SQD) workflow. For the chromium dime…">
+  <link rel="canonical" href="https://raigada-garcia.dev/papers/2612.37018.html">
+  <!-- Highwire Press tags, read by Google Scholar and reference managers -->
+  <meta name="citation_title" content="A Minimal Closed-Loop SQD Workflow for Electronic Structure on HPC-QC System">
+  <meta name="citation_author" content="Ricard S. Raigada-García">
+  <meta name="citation_author" content="Sergio Iserte">
+  <meta name="citation_author" content="Íñigo Arejula Aisa">
+  <meta name="citation_author" content="Annika Nel">
+  <meta name="citation_author" content="Antonio J. Peña">
+  <meta name="citation_publication_date" content="2026/12/22">
+  <meta name="citation_online_date" content="2026/12/22">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.37018">
+  <meta name="citation_abstract_html_url" content="https://raigada-garcia.dev/papers/2612.37018.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://raigada-garcia.dev/papers/2612.37018.html">
+  <meta property="og:title" content="A Minimal Closed-Loop SQD Workflow for Electronic Structure on HPC-QC System">
+  <meta property="og:description" content="We use each classical solution to update the next quantum circuit in a closed-loop sample-based quantum diagonalization (SQD) workflow. For the chromium dime…">
+  <meta property="og:image" content="https://raigada-garcia.dev/assets/img/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/favicon-48.png">
+  <link rel="alternate" type="application/atom+xml" title="Updates" href="../feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=4">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "A Minimal Closed-Loop SQD Workflow for Electronic Structure on HPC-QC System",
+  "abstract": "Sample-based Quantum Diagonalization (SQD) uses a quantum processor (QPU) to sample electronic configurations and a high-performance computing (HPC) system to diagonalize the molecular Hamiltonian in the sampled subspace. Closed-loop SQD feeds each classical solution back into the next quantum circuit, but the demonstration reported so far relies on population-based parameter searches, orbital optimization, and a leadership-class supercomputer. We present a minimal closed-loop SQD workflow for multireference electronic structure. Its feedback is a closed-form extraction of double- excitation amplitudes from the configuration-interaction coefficients of the previous iteration, blended through a single hyperparameter, and every sampled bitstring accumulates into a growing pool, so the variational energy never increases across iterations. We also evaluate a bounded exploratory perturbation of the amplitudes, which must be built in the symmetric pair-index layout of the ansatz to reach the circuit intact. We run the workflow end to end on the chromium dimer (Cr2, CAS(12e,12o), 24 qubits), coupling MPI+OpenMP distributed Davidson diagonalization on the CESGA Qmio supercomputer with the IBM Heron r2 QPU ibm_marrakesh through the cloud. Over three repetitions, energies lie 2.85 +- 0.60 mHa from the exact CASCI reference, 1.6x closer than CCSD(T); six perturbed runs reach 2.16 +- 0.46 mHa, within run-to-run dispersion. Diagonalization takes 71-91% of wall time as the pool grows, the allocation idles 5.6-24.8% of wall time waiting on the QPU, and remote queuing drives most run-to-run variability. With an exact reference and no optimizer noise, the workflow also serves as a correctness-checkable testbed for HPC-QC runtime and scheduling research.",
+  "datePublished": "2026-12-22",
+  "url": "https://raigada-garcia.dev/papers/2612.37018.html",
+  "sameAs": [
+    "https://arxiv.org/abs/2612.37018"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Ricard S. Raigada-García",
+      "url": "https://raigada-garcia.dev/"
+    },
+    {
+      "@type": "Person",
+      "name": "Sergio Iserte"
+    },
+    {
+      "@type": "Person",
+      "name": "Íñigo Arejula Aisa"
+    },
+    {
+      "@type": "Person",
+      "name": "Annika Nel"
+    },
+    {
+      "@type": "Person",
+      "name": "Antonio J. Peña"
+    }
+  ]
+}
+  </script>
+
+<!-- Google Tag Manager (with Consent Mode v2) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var stored = null;
+    try { stored = JSON.parse(localStorage.getItem('consent-v1')); } catch (e) {}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': stored && stored.analytics ? 'granted' : 'denied',
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+  })();
+  gtag('js', new Date());
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MDBGWZ72"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html">R. S. Raigada-García</a>
+  <nav class="nav" aria-label="Site">
+    <a href="../index.html#research">Research</a>
+    <a href="../index.html#publications">Publications</a>
+    <a href="../research-map.html">Research map</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+</header>
+<main class="paper" id="main">
+  <p class="paper-kind">Preprint · arXiv:2612.37018 [cs.DC] · Dec 2026</p>
+  <h1>A Minimal Closed-Loop SQD Workflow for Electronic Structure on HPC-QC System</h1>
+  <p class="pub-authors"><span class="me">Ricard S. Raigada-García</span>, Sergio Iserte, Íñigo Arejula Aisa, Annika Nel, Antonio J. Peña</p>
+  <p class="pub-links"><a href="https://arxiv.org/abs/2612.37018">arXiv</a> <a href="https://arxiv.org/pdf/2612.37018">PDF</a></p>
+  <h2>Abstract</h2>
+  <p class="paper-abstract">Sample-based Quantum Diagonalization (SQD) uses a quantum processor (QPU) to sample electronic configurations and a high-performance computing (HPC) system to diagonalize the molecular Hamiltonian in the sampled subspace. Closed-loop SQD feeds each classical solution back into the next quantum circuit, but the demonstration reported so far relies on population-based parameter searches, orbital optimization, and a leadership-class supercomputer. We present a minimal closed-loop SQD workflow for multireference electronic structure. Its feedback is a closed-form extraction of double- excitation amplitudes from the configuration-interaction coefficients of the previous iteration, blended through a single hyperparameter, and every sampled bitstring accumulates into a growing pool, so the variational energy never increases across iterations. We also evaluate a bounded exploratory perturbation of the amplitudes, which must be built in the symmetric pair-index layout of the ansatz to reach the circuit intact. We run the workflow end to end on the chromium dimer (Cr2, CAS(12e,12o), 24 qubits), coupling MPI+OpenMP distributed Davidson diagonalization on the CESGA Qmio supercomputer with the IBM Heron r2 QPU ibm_marrakesh through the cloud. Over three repetitions, energies lie 2.85 +- 0.60 mHa from the exact CASCI reference, 1.6x closer than CCSD(T); six perturbed runs reach 2.16 +- 0.46 mHa, within run-to-run dispersion. Diagonalization takes 71-91% of wall time as the pool grows, the allocation idles 5.6-24.8% of wall time waiting on the QPU, and remote queuing drives most run-to-run variability. With an exact reference and no optimizer noise, the workflow also serves as a correctness-checkable testbed for HPC-QC runtime and scheduling research.</p>
+  <h2>Cite</h2>
+  <pre id="bib">@misc{raigadagarcia2026minimal,
+  title = {{A Minimal Closed-Loop SQD Workflow for Electronic Structure on HPC-QC System}},
+  author = {Raigada-García, Ricard S. and Iserte, Sergio and Aisa, Íñigo Arejula and Nel, Annika and Peña, Antonio J.},
+  year = {2026},
+  eprint = {2612.37018},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.DC},
+  url = {https://arxiv.org/abs/2612.37018}
+}</pre>
+  <button type="button" class="copy" data-copy="bib">Copy BibTeX</button>
+  <p class="paper-back"><a href="../index.html#publications">All publications</a></p>
+</main>
+<script src="../site.js" defer></script>
+</body>
+</html>

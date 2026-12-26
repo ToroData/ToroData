@@ -57,6 +57,11 @@ Full list on [ORCID](https://orcid.org/0009-0009-9684-4745). This section is gen
 
 ### Preprints
 
+- **2026** — **A Minimal Closed-Loop SQD Workflow for Electronic Structure on HPC-QC System**<br>
+  ***Ricard S. Raigada-García***, Sergio Iserte, Íñigo Arejula Aisa, Annika Nel, Antonio J. Peña<br>
+  *arXiv:2612.37018 [cs.DC]*<br>
+  [arXiv](https://arxiv.org/abs/2612.37018) · [PDF](https://arxiv.org/pdf/2612.37018)
+
 - **2026** — **Enabling Dynamic Resource Scaling in Quantum Circuit Simulations**<br>
   Íñigo Aréjula-Aísa, Sergio Iserte, Petter Sandås, ***Ricard S. Raigada-García***, Oliver Brown, James Richings, Antonio J. Peña<br>
   *arXiv:2610.39824 [cs.DC]*<br>
