@@ -27,6 +27,27 @@ For the most reliable matching, link your ORCID in your arXiv account
 (arXiv > Account > Link ORCID). The sync reads `arxiv.org/a/<ORCID>` first and
 only falls back to a name search.
 
+## 3D home page
+
+`index.html` is the walkthrough plus the full profile. `home.css` styles it, and `home.js` is
+built from `immersive/src/`; do not edit `home.js` by hand.
+
+```sh
+cd immersive && npm install && npm run build
+```
+
+New papers appear in the publication list automatically. To give one its own 3D book:
+
+1. `python immersive/render_pages.py <arxiv-id> paper.pdf` (writes `assets/pages/<arxiv-id>/`).
+2. Add it to `P` and to the books list in `immersive/src/main.js`, with a cover in `immersive/src/table.js`.
+3. Copy a `<section id="book-...">` block in `index.html`, then rebuild.
+
+The research map lives in `map.js` (edit `NODES`, `EDGES` and `INTERESTS`) and is shared by
+`index.html` and `research-map.html`.
+
+After changing `home.js`, `home.css`, `map.js` or `map.css`, raise the `?v=` number in `index.html`.
+Visitors without WebGL or with reduced motion get the same text without the 3D scene.
+
 ## Analytics, consent and discoverability
 
 See `docs/analytics-and-discoverability.md` for the manual steps that pair with

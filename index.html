@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tone="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,10 +23,11 @@
 
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css?v=1">
+  <link rel="stylesheet" href="map.css?v=1">
+  <meta name="theme-color" content="#0b0d14">
 
   <!-- Structured data: one entity for every spelling of the name -->
   <script type="application/ld+json">
@@ -38,7 +39,7 @@
         "@id": "https://raigada-garcia.dev/#page",
         "url": "https://raigada-garcia.dev/",
         "name": "Ricard Santiago Raigada García",
-        "dateModified": "2026-10-24",
+        "dateModified": "2027-01-01",
         "mainEntity": { "@id": "https://raigada-garcia.dev/#person" }
       },
       {
@@ -276,35 +277,107 @@
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MDBGWZ72"></script>
 </head>
 <body>
+<a class="skip-link" href="#profile">Skip to the profile</a>
 
-<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="load" aria-hidden="true"><i></i></div>
 
 <header class="topbar">
-  <a class="brand" href="#top">R. S. Raigada-García</a>
+  <a class="brand" href="#top" data-go="0">R. S. Raigada-García</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#talks">Talks</a>
-    <a href="#education">Education</a>
+    <a href="#research" data-go="2.5">Research</a>
+    <a href="#publications" data-go="6.5">Papers</a>
+    <a href="#map">Map</a>
+    <a href="#profile">Profile</a>
     <a href="#contact">Contact</a>
-    <a href="research-map.html">Research map</a>
   </nav>
 </header>
+<div id="hud" aria-hidden="true"><b></b><span></span></div>
 
-<div class="layout" id="top">
+<main id="main">
 
-  <!-- ============ SIDEBAR / PROFILE CARD ============ -->
-  <aside class="profile" aria-label="Profile">
+<!-- ============ 3D WALKTHROUGH (source in immersive/) ============ -->
+<div id="track">
+  <section id="top" style="--h:210"><div class="pin"><div class="cap hero" data-a="0" data-z=".3">
+    <h1>Ricard Santiago Raigada García</h1>
+    <p>PhD candidate at UPC and the Barcelona Supercomputing Center. I bring quantum processors into supercomputers.</p>
+    <p class="hint">Scroll to go inside</p><p class="x2"><a class="lnk" href="?motion">Open the 3D version</a></p></div></div></section>
+
+  <section id="scene-about" style="--h:230"><div class="pin"><div class="cap" data-a=".36" data-z=".72">
+    <h2>A supercomputer with a quantum processor at the far end</h2>
+    <p>I study how to schedule, distribute and orchestrate quantum workloads alongside classical resources in a supercomputing centre.</p>
+    <p class="small">The building is inspired by the Torre Girona chapel on the BSC campus.</p></div></div></section>
+
+  <section id="scene-research" style="--h:330"><div class="pin"><div class="cap" data-a=".2" data-z=".82">
+    <h2>One job that changes size</h2>
+    <p>Every extra qubit doubles the state vector. <span class="x3">The blue row replays the seven-circuit batch we ran on MareNostrum 5: a single job that grows and shrinks between circuits.</span><span class="x2">On MareNostrum 5 we ran seven circuits as a single job that grows and shrinks between them.</span></p>
+    <p>Growing takes 1.23 to 2.02 s. Shrinking takes 0.34 to 0.78 s.</p>
+    <p><a class="lnk" href="#book-2610-39824" data-go="7.5">Open this paper</a></p></div></div></section>
+
+  <section id="scene-dispatch" style="--h:280"><div class="pin"><div class="cap" id="dqr" data-a=".34" data-z=".8">
+    <h2>Fragments, sent in waves</h2>
+    <p>A large circuit is cut into fragments. DQR treats each one as a job the centre can queue, route and recover.<span class="x3"> Switch the processor off and watch them reroute.</span></p>
+    <dl class="count"><div><dt style="--c:#ffc46b">Local QPU</dt><dd data-c="local">0</dd></div><div><dt style="--c:#ff7d5c">Remote QPU</dt><dd data-c="remote">0</dd></div><div><dt style="--c:#7db4ff">Classical</dt><dd data-c="cpu">0</dd></div><div><dt>Rerouted</dt><dd data-c="retry">0</dd></div></dl>
+    <p><button id="qpu" class="btn" aria-pressed="false">Take the local QPU offline</button> <a class="lnk" href="#book-2604-15279" data-go="9.5">Open this paper</a> <a class="lnk" href="dqr-explainer.html">Try the explainer</a> <a class="lnk" href="papers/2604.15279.html#video">Watch the video</a></p>
+    <p class="small">Simulated in your browser with illustrative timings.</p></div></div></section>
+
+  <section id="scene-thesis" style="--h:300"><div class="pin"><div class="cap" data-a=".16" data-z=".78">
+    <h2>Where the two machines meet</h2>
+    <p>Coupling quantum processors to a supercomputer raises a systems question: where should coordination between classical and quantum resources live, and what should it cost?</p>
+    <p>My doctoral thesis addresses this layer.</p></div></div></section>
+
+  <section id="scene-cr2" style="--h:330"><div class="pin"><div class="cap" data-a=".56" data-z=".84">
+    <h2>Two chromium atoms, 24 qubits</h2>
+    <p>Cr₂ is small and notoriously hard to compute. In our closed loop, every classical solution shapes the next quantum circuit.</p>
+    <p class="small">Artistic rendering of the electron cloud.</p></div></div></section>
+
+  <section id="book-2612-37018" style="--h:330"><div class="pin"><article class="cap book" data-a=".17" data-z=".84">
+    <h2>A Minimal <span class="nb">Closed-Loop</span> SQD Workflow for Electronic Structure on HPC-QC System</h2>
+    <p class="auth"><b>R. S. Raigada-García</b>, S. Iserte, Í. Arejula Aisa, A. Nel, A. J. Peña. arXiv, 2026</p>
+    <p class="find">2.85 ± 0.60 mHa from the exact energy, 1.6 times closer than CCSD(T)</p>
+    <p><button type="button" class="btn" data-read="0">Read the book</button><a class="lnk" href="papers/2612.37018.html">Details</a><a class="lnk" href="https://arxiv.org/abs/2612.37018">arXiv</a></p></article></div></section>
+
+  <section id="book-2610-39824" style="--h:310"><div class="pin"><article class="cap book" data-a=".17" data-z=".84">
+    <h2>Enabling Dynamic Resource Scaling in Quantum Circuit Simulations</h2>
+    <p class="auth">Í. Aréjula-Aísa, S. Iserte, P. Sandås, <b>R. S. Raigada-García</b>, O. Brown, J. Richings, A. J. Peña. arXiv, 2026</p>
+    <p class="find">A running job moves from 1 to 64 nodes in about two seconds</p>
+    <p><button type="button" class="btn" data-read="1">Read the book</button><a class="lnk" href="papers/2610.39824.html">Details</a><a class="lnk" href="https://arxiv.org/abs/2610.39824">arXiv</a></p></article></div></section>
+
+  <section id="book-2610-09659" style="--h:310"><div class="pin"><article class="cap book" data-a=".17" data-z=".84">
+    <h2>Communication-Aware Qubit Placement and Automatic Node-Count Allocation</h2>
+    <p class="auth">Í. Aréjula-Aísa, S. Iserte, P. Sandås, <b>R. S. Raigada-García</b>, A. J. Peña. arXiv, 2026</p>
+    <p class="find">Placing qubits with communication in mind runs up to 2.3 times faster</p>
+    <p><button type="button" class="btn" data-read="2">Read the book</button><a class="lnk" href="papers/2610.09659.html">Details</a><a class="lnk" href="https://arxiv.org/abs/2610.09659">arXiv</a></p></article></div></section>
+
+  <section id="book-2604-15279" style="--h:310"><div class="pin"><article class="cap book" data-a=".17" data-z=".84">
+    <h2>Wave-Based Dispatch for Circuit Cutting in Hybrid HPC–Quantum Systems</h2>
+    <p class="auth"><b>R. S. Raigada-García</b>, J. Jorba, S. Iserte. Future Generation Computer Systems 189 (2027)</p>
+    <p class="find">Raising the quantum slots from 3 to 20 cuts the makespan from 91.0 s to 59.6 s</p>
+    <p><button type="button" class="btn" data-read="3">Read the book</button><a class="lnk" href="papers/2604.15279.html">Details</a><a class="lnk" href="https://arxiv.org/abs/2604.15279">arXiv</a><a class="lnk" href="https://doi.org/10.1016/j.future.2026.108903">DOI</a></p></article></div></section>
+
+  <section id="scene-others" style="--h:250"><div class="pin"><div class="cap" data-a=".2" data-z=".86">
+    <h2>Earlier work</h2>
+    <ul class="list">
+      <li><a href="https://doi.org/10.5281/zenodo.15772617">Emergent Geometrodynamic Intelligence in Transformers</a><span>Zenodo, 2025</span></li>
+      <li><a href="https://doi.org/10.5281/zenodo.14810946">Quantum Database Architecture for the Quantum Data Scientist</a><span>Master’s thesis, UOC, 2025</span></li>
+      <li><a href="https://doi.org/10.5281/zenodo.14774610">Symmetries in Quantum Mechanics: from Klein-Gordon Equation to Higgs Mechanism</a><span>Zenodo, MITx 8.06x, 2025</span></li>
+      <li><a href="https://doi.org/10.13140/RG.2.2.24291.77608">Optimizing Quantum Circuits for Superconducting Hardware: the Cuccaro Adder</a><span>Technical report, UOC, 2024</span></li>
+    </ul></div></div></section>
+</div>
+
+<!-- ============ PROFILE ============ -->
+<div id="cv">
+  <div class="intro wrap" id="profile" tabindex="-1">
     <picture>
       <source type="image/webp"
               srcset="assets/img/ricard-santiago-raigada-garcia-400.webp 400w, assets/img/ricard-santiago-raigada-garcia-800.webp 800w"
-              sizes="190px">
+              sizes="(max-width: 799px) 190px, 300px">
       <img class="photo" src="assets/img/ricard-santiago-raigada-garcia-400.jpg"
            alt="Black-and-white portrait of Ricard Santiago Raigada García, smiling, in a white T-shirt."
-           width="400" height="400" fetchpriority="high" decoding="async">
+           width="400" height="400" loading="lazy" decoding="async">
     </picture>
-    <h1 class="name">Ricard Santiago <br>Raigada García</h1>
+    <div>
+    <h2 class="name">Ricard Santiago Raigada García</h2>
     <p class="role">PhD Candidate</p>
     <p class="affil">
       <span lang="ca">Universitat Politècnica de Catalunya</span> (UPC)<br>
@@ -334,10 +407,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 16 6.5 10.5l1.4-1.4 3.1 3.1V3h2v9.2l3.1-3.1 1.4 1.4L12 16zM5 19h14v2H5z"/></svg>
       Download CV
     </a>
-  </aside>
+    </div>
+  </div>
 
-  <!-- ============ MAIN CONTENT ============ -->
-  <main class="content" id="main">
+  <div class="content wrap">
 
     <section id="about">
       <h2>About</h2>
@@ -354,17 +427,35 @@
         Before the PhD I worked as a data scientist and machine learning engineer on cloud-native (AWS) systems.
       </p>
       <p class="note">Publications list me as Ricard S. Raigada-García or R. S. Raigada García.</p>
-
-      <h3>Research interests</h3>
-      <ul class="tags">
-        <li>Hybrid HPC–quantum computing</li>
-        <li>Quantum-centric supercomputing</li>
-        <li>Quantum circuit cutting</li>
-        <li>Scheduling &amp; resource management</li>
-        <li>Distributed quantum simulation</li>
-        <li>Quantum software stacks</li>
-      </ul>
     </section>
+  </div>
+
+  <section class="map" id="map" aria-labelledby="map-h">
+    <div class="map-in">
+      <div class="map-grid">
+      <div class="map-text">
+      <h2 id="map-h">Research map</h2>
+      <p class="map-lead">How my research lines connect to methods, tools, machines and published work. Turn it, and select any point to see what it is and where it leads. There is also a <a href="research-map.html#textview">text version</a>.</p>
+      <h3 class="map-tags-h">Research interests</h3>
+      <ul class="map-tags">
+        <li><button type="button" aria-pressed="false" data-interest="hybrid">Hybrid HPC–quantum computing</button></li>
+        <li><button type="button" aria-pressed="false" data-interest="qcsc">Quantum-centric supercomputing</button></li>
+        <li><button type="button" aria-pressed="false" data-interest="cutting">Quantum circuit cutting</button></li>
+        <li><button type="button" aria-pressed="false" data-interest="sched">Scheduling &amp; resource management</button></li>
+        <li><button type="button" aria-pressed="false" data-interest="dsim">Distributed quantum simulation</button></li>
+        <li><button type="button" aria-pressed="false" data-interest="stacks">Quantum software stacks</button></li>
+      </ul>
+      </div>
+        <div id="map-stage" role="group" aria-label="Interactive research map"></div>
+        <div id="map-panel" aria-live="polite">
+          <ul id="map-legend"></ul>
+          <p>Choose an interest above, or select a point in the map.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="content wrap after">
 
     <section id="news" aria-labelledby="news-h">
       <h2 id="news-h">News</h2>
@@ -385,12 +476,12 @@
       <h2 id="research-h">Research lines</h2>
       <p class="note">
         What I am working on now. Published work links to its paper; ongoing work is described by the question it addresses.
-        The <a href="research-map.html">research map</a> shows how these lines connect.
+        The <a href="#map">research map</a> shows how these lines connect.
       </p>
 
       <article class="rline">
         <h3 class="rline-title">Quantum work under HPC resource management</h3>
-        <p class="rline-status"><span class="badge">Public</span> Preprint and ACM ICS 2026 poster</p>
+        <p class="rline-status"><span class="badge">Published</span> Journal article and ACM ICS 2026 poster</p>
         <p>
           Quantum jobs usually bypass the scheduler that runs the rest of a supercomputer.
           I build runtimes that turn quantum work into units the centre’s resource manager can queue, route and recover,
@@ -401,21 +492,23 @@
 
       <article class="rline">
         <h3 class="rline-title">Adaptive resources for quantum workloads</h3>
-        <p class="rline-status"><span class="badge badge-quiet">Ongoing</span> Manuscripts in preparation</p>
+        <p class="rline-status"><span class="badge badge-quiet">Ongoing</span> First preprint available</p>
         <p>
           Large quantum simulations and long hybrid quantum–classical campaigns need different resources at different moments,
           and a shared machine changes what it can offer over time.
           This line studies how such workloads can adapt to the allocation available while they run, and survive interruptions.
         </p>
+        <p class="rline-links"><a href="#pub-2610-39824">See the preprint</a></p>
       </article>
 
       <article class="rline">
         <h3 class="rline-title">Data movement in distributed quantum simulation</h3>
-        <p class="rline-status"><span class="badge badge-quiet">Ongoing</span></p>
+        <p class="rline-status"><span class="badge badge-quiet">Ongoing</span> First preprint available</p>
         <p>
           When a quantum state is spread across many nodes, communication between them often dominates the runtime.
           I study which decisions taken before a run determine that cost, and how a system can make them automatically.
         </p>
+        <p class="rline-links"><a href="#pub-2610-09659">See the preprint</a></p>
       </article>
 
       <article class="rline">
@@ -710,7 +803,6 @@
             <p class="what">PhD Candidate, Computer Architecture doctoral programme</p>
             <p class="where"><span lang="ca">Universitat Politècnica de Catalunya</span> · AccelCom group, Barcelona Supercomputing Center</p>
             <p class="detail">Runtime systems and scheduling for hybrid HPC–quantum infrastructures.</p>
-            <!-- Verify titles and wording with your advisors before publishing. -->
             <p class="detail">Advisors: Antonio J. Peña (thesis director) and Sergio Iserte.</p>
           </div>
         </li>
@@ -781,26 +873,36 @@
         <dt>Languages</dt><dd>Catalan &amp; Spanish (native), English (professional)</dd>
       </dl>
     </section>
+  </div>
 
-    <section id="contact">
+  <div class="contact">
+    <section id="contact" class="wrap">
       <h2>Contact</h2>
-      <p>
+      <p class="lead">
         I'm happy to talk about hybrid HPC–quantum systems, collaborations, internships or research stays.
-        The easiest way to reach me is through
-        <a href="https://www.linkedin.com/in/ricard-santiago-raigada-garcia/">LinkedIn</a>.
-        <!-- TODO: or by email at <a href="mailto:YOUR_EMAIL@bsc.es">YOUR_EMAIL@bsc.es</a>. -->
       </p>
+      <p class="reach"><a href="mailto:ricard.santiago.raigada@upc.edu">ricard.santiago.raigada@upc.edu</a>
+        <a href="https://www.linkedin.com/in/ricard-santiago-raigada-garcia/">LinkedIn</a></p>
+      <p class="also"><a href="https://scholar.google.com/citations?user=n6cqJmIAAAAJ&amp;hl=en">Google Scholar</a> <a href="https://orcid.org/0009-0009-9684-4745">ORCID</a> <a href="https://arxiv.org/search/?searchtype=author&amp;query=Raigada-Garc%C3%ADa%2C+Ricard">arXiv</a> <a href="https://github.com/ToroData">GitHub</a> <a href="publications.bib">BibTeX</a></p>
       <p class="print-only">Web: raigada-garcia.dev · ORCID: 0009-0009-9684-4745 · GitHub: github.com/ToroData</p>
-    </section>
-
     <footer class="footer">
       <p>© <span id="year">2026</span> Ricard Santiago Raigada García · Last updated <!-- BUILD:UPDATED -->
-December 2026
-<!-- /BUILD:UPDATED --> · <a href="research-map.html">Research map</a> · <a href="dqr-explainer.html">DQR explainer</a> · <a href="feed.xml">Feed</a></p>
+January 2027
+<!-- /BUILD:UPDATED --> · <a href="research-map.html">Research map</a> · <a href="dqr-explainer.html">DQR explainer</a> · <a href="feed.xml">Feed</a> · <a href="#top" data-go="0">Back to the chapel</a></p>
+      <p>Book pages reproduce the arXiv versions of the papers, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a> by their authors.</p>
     </footer>
-  </main>
+    </section>
+  </div>
+</div>
+</main>
+
+<div id="reader" role="dialog" aria-modal="true" aria-labelledby="rt" hidden>
+  <div class="rbar"><span id="rt"></span><a id="rpdf" href="https://arxiv.org/a/raigadagarcia_r_1">PDF</a><button type="button" id="rz">Zoom in</button><button type="button" id="rc">Close</button></div>
+  <div class="rnav"><button type="button" id="rprev" aria-label="Previous page">Previous</button><span id="rp" aria-live="polite"></span><button type="button" id="rnext" aria-label="Next page">Next</button></div>
 </div>
 
 <script src="site.js" defer></script>
+<script src="map.js?v=1" defer></script>
+<script src="home.js?v=1" defer></script>
 </body>
 </html>
